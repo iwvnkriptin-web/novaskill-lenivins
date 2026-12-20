@@ -11,7 +11,7 @@ const baseStaff = weeklyStaff(5);
 const warmFirst = dataset.months[0].warmPerDay;
 const warmLast = dataset.months.at(-1).warmPerDay;
 const warmGrowth = (warmLast / warmFirst - 1) * 100;
-const eveningWindow = `${dataset.service.eveningStart} до ${dataset.service.eveningEnd}`;
+const eveningWindow = `с ${dataset.service.eveningStart} до ${dataset.service.eveningEnd}`;
 
 const values = {
   period: dataset.period,
@@ -106,7 +106,7 @@ function renderFunnel() {
       </div>
       ${series('Тёплые', warm[index].fromEntry, 'warm')}
       ${series('Горячие', hot[index].fromEntry, 'hot')}
-      <p class="stage-conversion">${index === 0 ? 'База сегмента' : `Из предыдущего этапа в выбранном сегменте: ${formatPercent(stage.fromPrevious)}`}</p>
+      <p class="stage-conversion">${index === 0 ? 'Все входящие контакты сегмента' : `Переход с предыдущего этапа: ${formatPercent(stage.fromPrevious)}`}</p>
     </div>`).join('');
   byId('funnel-segment-name').textContent = state.segment === 'warm' ? 'Тёплые контакты' : 'Горячие заявки';
   byId('funnel-paid').textContent = formatPercent(chosen.at(-1).fromEntry);
@@ -117,9 +117,9 @@ function renderFunnel() {
 }
 
 const statusNames = {
-  deficit: ['Дефицит', 'ёмкости недостаточно'],
-  balance: ['Баланс', 'минимальная смена'],
-  reserve: ['Резерв', 'сверх минимальной смены']
+  deficit: ['Дефицит', 'не хватает полезных часов'],
+  balance: ['Баланс', 'минимальная численность'],
+  reserve: ['Резерв', 'выше минимальной численности']
 };
 
 function renderModel() {
@@ -152,7 +152,7 @@ function renderWeek() {
   const rows = [
     ['6 смен на сотрудника', weeklyStaff(6)],
     ['График 5/2', baseStaff],
-    ['5/2 с резервом', planned]
+    ['График 5/2 с резервом', planned]
   ];
   byId('week-rows').innerHTML = rows.map(([label, row]) => `
     <tr><th scope="row">${label}</th><td>${formatNumber(row.staffCount)}</td>

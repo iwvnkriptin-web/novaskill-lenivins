@@ -9,7 +9,7 @@ function deepFreeze(value) {
 
 export const dataset = deepFreeze({
   isFictional: true,
-  period: 'Июнь - август 2026',
+  period: 'Июнь, июль и август 2026',
   sources: ['CRM', 'Телефония', 'Платформа курса'],
   months: [
     { month: 'june', label: 'Июнь', warmPerDay: 92, hotPerDay: 9 },
@@ -20,7 +20,7 @@ export const dataset = deepFreeze({
   service: { eveningSharePercent: 64, eveningStart: '18:30', eveningEnd: '22:30', daysPerWeek: 7 },
   activity: { staff: 12, averageOnShift: 9.2, calls: 96, messages: 118, phoneMinutes: 128, recordedHours: 6.2 },
   response: { medianMinutes: 520, within15Percent: 6, within3HoursPercent: 34, automationPercent: 65 },
-  stages: ['Вход', 'Начали диалог', 'Оформили заказ или внесли деньги', 'Полностью оплатили за 14 дней'],
+  stages: ['Входящие контакты', 'Начали диалог', 'Оформили заказ или внесли деньги', 'Полностью оплатили за 14 дней'],
   funnel: { warm: [100, 64, 18, 7], hot: [100, 82, 61, 43] }
 });
 

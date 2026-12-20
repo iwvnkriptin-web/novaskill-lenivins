@@ -43,38 +43,38 @@
       </div>
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Решение для коммерческого директора</p>
-          <h1 id="overview-title">Собственная команда:<br><span>начать с пилота</span></h1>
-          <p class="hero-description">Рост потока и вечерняя концентрация создают нагрузку на обработку. Проверьте собственную команду на сопоставимых когортах до решения о полном переходе.</p>
+          <p class="eyebrow">Рекомендация коммерческому директору</p>
+          <h1 id="overview-title">Поэтапный переход на<br> <span>собственный <span class="title-phrase">отдел продаж</span></span></h1>
+          <p class="hero-description">Рост количества заявок и высокая нагрузка в вечерние часы требуют пересмотра организации продаж. Рекомендуется сформировать внутреннюю команду, сравнить её эффективность с действующим аутсорсингом и принять решение о полном переходе на основании результатов.</p>
           <button class="primary-action" type="button" id="show-recommendation">
             Показать рекомендацию
           </button>
         </div>
-        <aside class="decision-panel" aria-label="Ориентиры численности">
-          <div class="panel-top"><span class="eyebrow">Ориентиры модели</span></div>
-          <div class="decision-row"><strong data-value="minShift"></strong><span>в смене<small>минимум по полезным часам</small></span></div>
-          <div class="decision-row"><strong data-value="baseStaff"></strong><span>сотрудников<small>база при графике 5/2</small></span></div>
-          <div class="decision-row decision-emphasis"><strong data-value="recommendedStaff"></strong><span>сотрудников<small>с управленческим резервом</small></span></div>
+        <aside class="decision-panel" aria-label="Расчёт численности">
+          <div class="panel-top"><span class="eyebrow">Численность команды</span></div>
+          <div class="decision-row"><strong data-value="minShift"></strong><span>в смене<small>минимум по расчёту часов</small></span></div>
+          <div class="decision-row"><strong data-value="baseStaff"></strong><span>сотрудников<small>минимум при графике 5/2</small></span></div>
+          <div class="decision-row decision-emphasis"><strong data-value="recommendedStaff"></strong><span>сотрудников<small>с резервом для планирования</small></span></div>
         </aside>
       </div>
-      <div class="headline-metrics" aria-label="Ключевые основания решения">
-        <div class="headline-metric"><span class="metric-label">Рост тёплых</span><strong data-value="warmGrowth"></strong><small>с июня по август</small></div>
-        <div class="headline-metric"><span class="metric-label">Первое касание</span><strong data-value="median"></strong><small>медиана по отчёту</small></div>
+      <div class="headline-metrics" aria-label="Показатели для принятия решения">
+        <div class="headline-metric"><span class="metric-label">Рост тёплых контактов</span><strong data-value="warmGrowth"></strong><small>с июня по август</small></div>
+        <div class="headline-metric"><span class="metric-label">Время до первого касания</span><strong data-value="median"></strong><small>медианное значение</small></div>
         <div class="headline-metric"><span class="metric-label">Вечерний поток</span><strong data-value="eveningShare"></strong><small data-value="eveningWindow"></small></div>
-        <div class="headline-metric"><span class="metric-label">Дни работы</span><strong data-value="days"></strong><small>в неделю</small></div>
+        <div class="headline-metric"><span class="metric-label">Рабочие дни</span><strong data-value="days"></strong><small>в неделю</small></div>
       </div>
-      <p class="provenance"><span class="provenance-mark" aria-hidden="true">i</span>Все бизнес-данные вымышлены. Условные источники <span data-value="sources"></span>.</p>
+      <p class="provenance"><span class="provenance-mark" aria-hidden="true">i</span>Данные условные и подготовлены для тестового задания. Источники по ТЗ: <span data-value="sources"></span>.</p>
     </section>
 
     <section id="flow" class="report-section" aria-labelledby="flow-title" tabindex="-1">
       <div class="section-heading">
         <div><p class="section-kicker">Динамика</p><h2 id="flow-title">Как меняется входящий поток</h2></div>
-        <p class="section-intro">Средние дневные значения по месяцам. Пиковые дни запуска оцениваются отдельно.</p>
+        <p class="section-intro">Средние значения за день по каждому месяцу. Нагрузка в дни запуска показана отдельно.</p>
       </div>
       <div class="flow-layout">
         <div class="surface chart-panel">
           <div class="panel-header">
-            <div><h3>Новые контакты и заявки</h3><p class="muted">Среднее за день, единиц</p></div>
+            <div><h3>Новые контакты и заявки</h3><p class="muted">Среднее количество за день</p></div>
             <div class="segmented" role="group" aria-label="Месяц">
               <button type="button" data-month="june" aria-pressed="false">Июнь</button>
               <button type="button" data-month="july" aria-pressed="false">Июль</button>
@@ -82,8 +82,8 @@
             </div>
           </div>
           <div class="chart-legend">
-            <span><i class="legend-line warm"></i>Тёплые, левая шкала</span>
-            <span><i class="legend-line hot"></i>Горячие, правая шкала</span>
+            <span><i class="legend-line warm"></i>Тёплые контакты, левая шкала</span>
+            <span><i class="legend-line hot"></i>Горячие заявки, правая шкала</span>
           </div>
           <div class="chart-area" aria-hidden="true">
             <div class="chart-axis axis-left"><span>200</span><span>150</span><span>100</span><span>50</span><span>0</span></div>
@@ -93,18 +93,18 @@
           <div class="chart-months" aria-hidden="true"><span>Июнь</span><span>Июль</span><span>Август</span></div>
           <div class="month-readout" aria-live="polite" aria-atomic="true">
             <span class="readout-month" id="selected-month"></span>
-            <span><strong id="selected-warm"></strong> тёплых / день</span>
-            <span><strong id="selected-hot"></strong> горячих / день</span>
+            <span><strong id="selected-warm"></strong> тёплых контактов в день</span>
+            <span><strong id="selected-hot"></strong> горячих заявок в день</span>
           </div>
-          <p class="panel-note">Ориентир за август, независимо от выбранного месяца: на 1 горячую заявку приходилось в среднем <strong data-value="augustFlowRatio"></strong> нового тёплого контакта. Соотношение дневных потоков не показывает конверсию.</p>
+          <p class="panel-note">В августе на 1 горячую заявку приходилось в среднем <strong data-value="augustFlowRatio"></strong> нового тёплого контакта. Это соотношение средних дневных значений. Оно не показывает конверсию.</p>
           <div class="sr-only"><table id="monthly-data"><caption>Средние дневные значения по месяцам</caption><thead><tr><th>Месяц</th><th>Тёплые</th><th>Горячие</th></tr></thead><tbody></tbody></table></div>
         </div>
         <aside class="surface launch-panel" aria-labelledby="launch-title">
           <p class="eyebrow">Дни запуска</p><h3 id="launch-title">Пиковая нагрузка</h3>
           <div class="launch-stat"><strong data-value="launchAverage"></strong><span>средний поток контактов в день</span></div>
           <div class="launch-stat"><strong data-value="launchMax"></strong><span>максимум контактов в день</span></div>
-          <div class="launch-stat"><strong data-value="launchHot"></strong><span>пик горячих заявок в день</span></div>
-          <p class="panel-note">Пиковая нагрузка обычно длится <span data-value="peakDays"></span> дня. Эти значения не имеют месячной разбивки.</p>
+          <div class="launch-stat"><strong data-value="launchHot"></strong><span>максимум горячих заявок в день</span></div>
+          <p class="panel-note">Пиковая нагрузка обычно длится <span data-value="peakDays"></span> дня. Данных по месяцам для дней запуска нет.</p>
         </aside>
       </div>
     </section>
@@ -112,12 +112,12 @@
     <section id="service" class="report-section" aria-labelledby="service-title" tabindex="-1">
       <div class="section-heading">
         <div><p class="section-kicker">Обработка</p><h2 id="service-title">Когда и как отвечает команда</h2></div>
-        <p class="section-intro">Вечерний поток, скорость ответа и активность подрядчика описывают разные стороны нагрузки.</p>
+        <p class="section-intro">Здесь показаны время поступления контактов, скорость первого ответа и активность подрядчика.</p>
       </div>
       <div class="service-grid">
         <div class="surface service-panel">
-          <p class="eyebrow">Вечер и скорость</p><h3>Концентрация обращений</h3>
-          <div class="evening-value"><strong data-value="eveningShare"></strong><span>контактов с <b data-value="eveningWindow"></b></span></div>
+          <p class="eyebrow">Вечер и скорость</p><h3>Обращения по времени суток</h3>
+          <div class="evening-value"><strong data-value="eveningShare"></strong><span>контактов <b data-value="eveningWindow"></b></span></div>
           <div class="share-track" aria-hidden="true"><span id="evening-bar"></span></div>
           <div class="share-legend"><span><i class="legend-square warm"></i>Вечер</span><span><i class="legend-square remainder"></i>Остальное время</span></div>
           <div class="service-numbers">
@@ -134,24 +134,24 @@
           <dl class="activity-list">
             <div><dt>Попытки звонка</dt><dd data-value="calls"></dd></div>
             <div><dt>Сообщения</dt><dd data-value="messages"></dd></div>
-            <div><dt>Телефон с гудками</dt><dd data-value="phone"></dd></div>
-            <div><dt>Зафиксированная активность</dt><dd data-value="activity"></dd></div>
+            <div><dt>Время в телефонии, включая гудки</dt><dd data-value="phone"></dd></div>
+            <div><dt>Учтённое время активности</dt><dd data-value="activity"></dd></div>
           </dl>
-          <p class="panel-note"><b data-value="automation"></b> входящих сообщений сначала обслуживает только автоматика. Человек подключается позже или не подключается.</p>
+          <p class="panel-note">На <b data-value="automation"></b> входящих сообщений сначала отвечает только автоматика. Менеджер подключается позже или не подключается.</p>
         </div>
       </div>
-      <p class="section-footnote">Телефония и активность могут пересекаться. Зафиксированные часы активности не равны полезным часам модели.</p>
+      <p class="section-footnote">Время телефонии может входить в учтённое время активности. В модели полезные часы считаются отдельно.</p>
     </section>
 
     <section id="funnel" class="report-section" aria-labelledby="funnel-title" tabindex="-1">
       <div class="section-heading">
         <div><p class="section-kicker">Конверсия</p><h2 id="funnel-title">Воронка по типу контакта</h2></div>
-        <p class="section-intro">Каждый ряд начинается со 100 контактов своего сегмента. Сравнивайте доли на общей шкале.</p>
+        <p class="section-intro">За основу взяты 100 входящих контактов каждого сегмента. Доли этапов показаны на общей шкале.</p>
       </div>
       <div class="funnel-layout">
         <div class="surface funnel-panel">
           <div class="panel-header">
-            <div><h3>Путь до полной оплаты</h3><p class="muted">Доля от входа, %</p></div>
+            <div><h3>Путь до полной оплаты</h3><p class="muted">Доля от числа входящих контактов, %</p></div>
             <div class="segmented" role="group" aria-label="Сегмент воронки">
               <button type="button" data-segment="warm" aria-pressed="false">Тёплые</button>
               <button type="button" data-segment="hot" aria-pressed="true">Горячие</button>
@@ -163,9 +163,9 @@
         <aside class="surface funnel-summary" aria-live="polite" aria-atomic="true">
           <p class="eyebrow">Выбранный сегмент</p>
           <h3 id="funnel-segment-name"></h3>
-          <div class="summary-number"><strong id="funnel-paid"></strong><span>полностью оплатили за 14 дней от входа</span></div>
-          <div class="summary-number"><strong id="funnel-conversion"></strong><span>оплата среди оформивших заказ или внёсших деньги</span></div>
-          <p class="panel-note">Межэтапная конверсия считается от предыдущего этапа. Разница сегментов не доказывает причинность.</p>
+          <div class="summary-number"><strong id="funnel-paid"></strong><span>полностью оплатили в течение 14 дней после обращения</span></div>
+          <div class="summary-number"><strong id="funnel-conversion"></strong><span>полная оплата среди оформивших заказ или внёсших деньги</span></div>
+          <p class="panel-note">Конверсия каждого этапа считается от предыдущего. Различия между сегментами сами по себе не объясняют их причины.</p>
         </aside>
       </div>
     </section>
@@ -173,7 +173,7 @@
     <section id="model" class="report-section" aria-labelledby="model-title" tabindex="-1">
       <div class="section-heading">
         <div><p class="section-kicker">Сценарий</p><h2 id="model-title">Модель численности смены</h2></div>
-        <p class="section-intro">Оценочные допущения модели фиксированы и не зависят от выбранного месяца.</p>
+        <p class="section-intro">Расчёт использует фиксированные допущения. Выбор месяца не меняет численность смены.</p>
       </div>
       <div class="surface model-panel">
         <div class="model-assumptions">
@@ -199,10 +199,10 @@
           <div><span>Разница с потребностью</span><strong id="model-balance"></strong><small>ч / день</small></div>
           <div class="status-result" id="status-result"><span>Статус смены</span><strong id="model-status"></strong><small id="status-caption"></small></div>
         </div>
-        <p class="panel-note">Баланс означает минимальную достаточную целую смену. Остаток при ней может быть положительным.</p>
+        <p class="panel-note">«Баланс» означает минимальное целое число менеджеров, которого хватает для покрытия нагрузки. При округлении может остаться запас часов.</p>
       </div>
       <div class="surface week-panel">
-        <div><p class="eyebrow">Недельная ёмкость</p><h3>От смены к штату</h3><p class="muted">Чтобы ежедневно в смене были 7 менеджеров, требуется <b data-value="requiredShifts"></b> менеджеро-смен в неделю.</p></div>
+        <div><p class="eyebrow">Штат на неделю</p><h3>От смены к штату</h3><p class="muted">Для смены из 7 менеджеров каждый день требуется <b data-value="requiredShifts"></b> менеджеро-смен в неделю.</p></div>
         <div class="table-scroll">
           <table class="week-table">
             <caption class="sr-only">Недельная ёмкость вариантов штата</caption>
@@ -211,21 +211,21 @@
           </table>
         </div>
         <p class="panel-note" id="week-explanation"></p>
-        <p class="panel-note">Недельная ёмкость не гарантирует конкретное расписание, вечернее покрытие, покрытие отсутствий или пика.</p>
+        <p class="panel-note">Число смен за неделю не определяет расписание. Отдельно проверьте график на вечер, дни отсутствия сотрудников и пики запусков.</p>
       </div>
     </section>
 
     <section id="recommendation" class="report-section recommendation" aria-labelledby="recommendation-title" tabindex="-1">
       <div class="section-heading">
-        <div><p class="section-kicker">Решение</p><h2 id="recommendation-title">Пилот перед переходом</h2></div>
-        <p class="section-intro">Расчёт даёт ориентир для планирования. Экономическая выгода и результат собственной команды пока не подтверждены.</p>
+        <div><p class="section-kicker">Решение</p><h2 id="recommendation-title">План перехода на собственный отдел</h2></div>
+        <p class="section-intro">Модель показывает требуемую численность. Результат собственной команды и её экономическую выгоду нужно проверить на практике.</p>
       </div>
       <div class="recommendation-grid">
-        <article class="surface plan-step"><span class="step-index">01 / Организация</span><h3>Собрать пилот</h3><p>Начать с собственной смены и смещённого или перекрывающегося графика. Усилить покрытие с <b data-value="eveningWindow"></b>. Доля вечернего потока сама по себе не определяет численность смены.</p></article>
-        <article class="surface plan-step"><span class="step-index">02 / Пики</span><h3>Измерить трудоёмкость</h3><p>Для запуска проверить временное или гибридное покрытие. Отдельно измерить полезные часы и качество вечернего и пикового обслуживания.</p></article>
-        <article class="surface plan-step"><span class="step-index">03 / Проверка</span><h3>Сравнить когорты</h3><p>Заранее согласовать критерии. Сравнить медиану первого касания, ответы за 15 минут и 3 рабочих часа, участие человека, диалоги, заказы и полную оплату за 14 дней.</p></article>
+        <article class="surface plan-step"><span class="step-index">01 / Команда</span><h3>Сформировать внутреннюю команду продаж</h3><p>Запустить работу внутренней команды параллельно с действующим аутсорсингом. Сравнить результаты на сопоставимых группах заявок.</p></article>
+        <article class="surface plan-step"><span class="step-index">02 / График</span><h3>Обеспечить усиленную обработку заявок с 18:30 до 22:30</h3><p>Предусмотреть смещённые или перекрывающиеся смены. Для выбора численности оценить нагрузку по часам. Доли вечерних обращений для этого недостаточно.</p></article>
+        <article class="surface plan-step"><span class="step-index">03 / Пики</span><h3>Оценить нагрузку в периоды пикового спроса</h3><p>Оценить необходимость привлечения дополнительных менеджеров в периоды запусков. Проверить время ответа, участие менеджеров, диалоги, заказы и полную оплату за 14 дней.</p></article>
       </div>
-      <div class="decision-footer"><span class="signal-dot"></span><p><b>Условие перехода.</b> Подтвердить результат пилота и проверить экономику. Данных о ФОТ, стоимости подрядчика, среднем чеке, марже и результатах собственной команды нет.</p></div>
+      <div class="decision-footer"><span class="signal-dot"></span><p><b>Как проверить результат.</b> До запуска согласовать критерии и сравнивать сопоставимые группы заявок за одинаковые периоды. Измерять медиану первого касания, доли ответов за 15 минут и 3 рабочих часа, участие менеджеров, диалоги, заказы или внесение денег и полную оплату за 14 дней. Отдельно оценить полезную трудоёмкость и покрытие вечерних часов и пиков. <b>Условие перехода.</b> Сравнить результаты внутренней команды и аутсорсинга и проверить экономику. В ТЗ нет данных о фонде оплаты труда, стоимости подрядчика, среднем чеке, марже и результатах собственной команды.</p></div>
     </section>
   </main>
   <footer class="site-footer">

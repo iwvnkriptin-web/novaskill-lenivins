@@ -82,14 +82,15 @@ test('GAS requires a delivered warning for every queued email before saving any'
   h.control.deniedChats.add(42);
   h.enqueue(201, 'Second@sample.org');
   h.context.runNovaSkillPoller();
+  assert.equal([...h.properties.values()].some(value => value.includes('Second@sample.org')), false);
   h.control.deniedChats.delete(42);
   h.enqueue(202, '/confirm');
   h.context.runNovaSkillPoller();
-  assert.equal(h.rows.length, 1);
-  assert.match(h.sent.at(-1).text, /\/confirm/);
-  h.enqueue(203, '/confirm');
+  assert.deepEqual(h.rows.slice(1), [['First@sample.org', '200']]);
+  h.enqueue(203, 'Second@sample.org');
+  h.enqueue(204, '/confirm');
   h.context.runNovaSkillPoller();
-  assert.deepEqual(h.rows.slice(1), [['First@sample.org', '200'], ['Second@sample.org', '201']]);
+  assert.deepEqual(h.rows.slice(1), [['First@sample.org', '200'], ['Second@sample.org', '203']]);
 });
 
 test('GAS retries a partially written confirmation batch without duplicating rows', () => {
@@ -331,14 +332,31 @@ test('a failed warning cannot authorize a pending email', () => {
   h.control.deniedChats.add(42);
   h.enqueue(130, 'test@sample.org');
   h.context.runNovaSkillPoller();
+  assert.equal([...h.properties.values()].some(value => value.includes('test@sample.org')), false);
   h.control.deniedChats.delete(42);
   h.enqueue(131, '/confirm');
   h.context.runNovaSkillPoller();
   assert.equal(h.rows.length, 1);
-  assert.match(h.sent.at(-1).text, /\/confirm/);
-  h.enqueue(132, '/confirm');
+  assert.match(h.sent.at(-1).text, /нет адреса/i);
+  h.enqueue(132, 'test@sample.org');
+  h.enqueue(133, '/confirm');
   h.context.runNovaSkillPoller();
-  assert.deepEqual(h.rows[1], ['test@sample.org', '130']);
+  assert.deepEqual(h.rows[1], ['test@sample.org', '132']);
+});
+
+test('an uncertain warning does not persist a new email or replace prior pending data', () => {
+  const h = gasHarness();
+  h.enqueue(134, 'first@sample.org');
+  h.context.runNovaSkillPoller();
+  h.control.failApi = 'sendMessage';
+  h.enqueue(135, 'second@sample.org');
+  assert.throws(() => h.context.runNovaSkillPoller());
+  assert.equal([...h.properties.values()].some(value => value.includes('second@sample.org')), false);
+  assert.equal([...h.properties.values()].some(value => value.includes('first@sample.org')), true);
+  h.context.runNovaSkillPoller();
+  h.enqueue(136, '/confirm');
+  h.context.runNovaSkillPoller();
+  assert.deepEqual(h.rows.slice(1), [['first@sample.org', '134'], ['second@sample.org', '135']]);
 });
 
 test('a permanent send error cannot turn a failed sheet write into a processed update', () => {
@@ -407,8 +425,12 @@ test('confirmed batch survives a partial failure and expiry without losing pendi
 
 test('a replay of a confirmation sent before warning cannot authorize writes', () => {
   const h = gasHarness();
-  h.control.deniedChats.add(42); h.enqueue(10, 'test@sample.org'); h.context.runNovaSkillPoller();
-  h.control.deniedChats.delete(42); h.enqueue(11, '/confirm'); h.control.failSetKey = 'NS_CURSOR';
+  h.enqueue(10, 'test@sample.org'); h.context.runNovaSkillPoller();
+  const stateKey = [...h.properties.keys()].find(key => key.startsWith('NS_STATE_'));
+  const legacyState = JSON.parse(h.properties.get(stateKey));
+  legacyState.pending[0].warned = false;
+  h.properties.set(stateKey, JSON.stringify(legacyState));
+  h.enqueue(11, '/confirm'); h.control.failSetKey = 'NS_CURSOR';
   assert.throws(() => h.context.runNovaSkillPoller());
   h.context.runNovaSkillPoller();
   assert.equal(h.rows.length, 1);

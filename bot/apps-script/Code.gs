@@ -603,10 +603,9 @@ function nsHandle_(config, sheet, props, update) {
     }
     pending.push({ email: email, updateId: updateId, expiresAt: now + NS_DAY_, warned: false });
   }
-  nsSavePending_(props, key, pending);
   nsWarnPending_(config, chatId, pending.length);
   pending.forEach(function (item) { item.warned = true; });
-  nsSavePending_(props, key, pending);
+  nsSavePending_(props, key, pending, state);
 }
 
 // A failed notification must never hide the failed write or advance the cursor.

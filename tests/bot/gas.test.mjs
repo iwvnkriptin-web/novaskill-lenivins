@@ -8,6 +8,7 @@ test('GAS saves the next email after a delivered start warning without a second 
   h.enqueue(2, '  First+Test@Example.org  ');
   h.context.runNovaSkillPoller();
   assert.match(h.sent[0].text, /публич/i);
+  assert.match(h.sent[0].text, /только тестовые email/i);
   assert.deepEqual(h.rows, [['Email', 'update_id'], ['First+Test@Example.org', '2']]);
   assert.match(h.sent[1].text, /Email успешно сохранён/);
 });
